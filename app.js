@@ -486,7 +486,9 @@ function renderMitreMatrix() {
 function switchTab(tabKey) {
   currentTab = tabKey;
   document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.tab === tabKey);
+    const isActive = btn.dataset.tab === tabKey;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", isActive ? "true" : "false");
   });
 
   const views = {
